@@ -1,0 +1,199 @@
+/* scratch.css: my from scratch stylesheet (no Bootstrap) */
+
+/* 1. Page background and base font */
+body {
+  margin: 0;
+  background-color: #14151d;           /* custom background color */
+  color: #e8e9f0;                      /* font color */
+  font-family: "Poppins", Verdana, sans-serif;   /* font family */
+  line-height: 1.6;
+}
+
+/* 2. Headings */
+h1, h2, h3 {
+  font-family: "Archivo Black", Impact, sans-serif;  /* font family */
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+h2 {
+  color: #ff8a5c;                      /* font color */
+  font-size: 1.8em;
+  margin-top: 0;
+}
+
+/* 3. Links */
+a {
+  color: #ff5c93;
+  font-weight: 600;
+}
+a:hover {
+  color: #ffffff;
+}
+
+/* 4. Top navigation bar (div positioned with flexbox, stuck to the top) */
+#topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 6%;
+  background-color: #0b0c11;
+  border-bottom: 3px solid #e1306c;
+}
+
+#topbar .logo {
+  font-family: "Archivo Black", Impact, sans-serif;
+  font-size: 1.3em;
+  color: #ffffff;
+}
+
+#topbar a {
+  margin-left: 22px;
+  text-decoration: none;
+  color: #e8e9f0;
+}
+#topbar a:hover {
+  color: #ff8a5c;
+}
+
+/* 5. Big header block */
+#hero {
+  text-align: center;
+  padding: 70px 8% 60px;
+  background: linear-gradient(135deg, #ff7a45 0%, #e1306c 50%, #7b2ff7 100%);
+}
+
+#hero h1 {
+  font-size: 3em;
+  margin: 0 0 10px;
+}
+
+#hero p {
+  font-size: 1.2em;
+  max-width: 700px;
+  margin: 0 auto;
+  color: #ffffff;
+}
+
+/* 6. Two column layout (divs positioned side by side with flexbox) */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  align-items: center;
+}
+
+.col {
+  flex: 1 1 340px;
+}
+
+/* 7. Content cards */
+.card {
+  background-color: #1e2030;
+  border-radius: 18px;
+  padding: 34px;
+  margin: 34px auto;
+  width: 86%;
+  max-width: 1050px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* 8. Table of contents box (on page anchors) */
+#contents {
+  background-color: #262938;
+  border-left: 6px solid #ff8a5c;
+}
+#contents ul {
+  columns: 2;
+  padding-left: 20px;
+}
+
+/* 9. Ordered list with nested bullets */
+ol li {
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: #ffffff;
+}
+ol ul li {
+  font-weight: 400;
+  color: #c3c6d6;
+  margin-bottom: 4px;
+  list-style-type: square;
+}
+
+/* 10. Images */
+.feature-img {
+  width: 100%;
+  border-radius: 16px;
+  display: block;
+}
+
+/* 11. Responsive video and Tableau frames */
+.frame-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #0b0c11;
+}
+.video-wrap {
+  padding-top: 56.25%;   /* 16:9 */
+}
+.frame-wrap iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.tableau-wrap {
+  height: 820px;
+}
+
+.note {
+  font-size: 0.9em;
+  color: #9da1b8;
+}
+
+/* 12. Call to action button for the web app */
+.cta-button {
+  display: inline-block;
+  padding: 14px 30px;
+  border-radius: 40px;
+  background: linear-gradient(90deg, #ff7a45, #e1306c);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.1em;
+}
+.cta-button:hover {
+  color: #ffffff;
+  filter: brightness(1.1);
+}
+
+.back-to-top {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 0.9em;
+}
+
+/* 13. Footer */
+#footer {
+  text-align: center;
+  padding: 30px 6%;
+  background-color: #0b0c11;
+  color: #9da1b8;
+}
+
+/* Small screens */
+@media (max-width: 700px) {
+  #hero h1 { font-size: 2.1em; }
+  #topbar { flex-direction: column; gap: 8px; }
+  #topbar a { margin: 0 10px; }
+  #contents ul { columns: 1; }
+  .card { width: 92%; padding: 22px; }
+  .tableau-wrap { height: 1100px; }
+}

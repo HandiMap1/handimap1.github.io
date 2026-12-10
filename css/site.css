@@ -1,0 +1,117 @@
+/* Custom CSS for the Bootstrap pages (index.html and resume.html) */
+
+:root {
+  --ink: #12131a;
+  --ink-soft: #4a4f63;
+  --accent: #e1306c;
+  --accent-2: #ff7a45;
+  --accent-3: #7b2ff7;
+  --paper: #f7f7fa;
+}
+
+/* No smooth scrolling when clicking links */
+html { scroll-behavior: auto !important; }
+
+body {
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+h1, h2, h3, .navbar-brand {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.navbar {
+  background: var(--ink);
+}
+.navbar .nav-link { color: #d9dbe6; }
+.navbar .nav-link:hover,
+.navbar .nav-link.active { color: #ffffff; }
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--accent-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero {
+  background: var(--ink);
+  color: #ffffff;
+  padding: 6rem 0 5rem;
+}
+.hero .lead { color: #c9ccd9; }
+.hero img { max-width: 220px; }
+
+.btn-accent {
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  border: none;
+  color: #ffffff;
+  font-weight: 600;
+}
+.btn-accent:hover { color: #ffffff; filter: brightness(1.08); }
+
+.section { padding: 4.5rem 0; }
+.section-title { font-size: 2.2rem; margin-bottom: 0.5rem; }
+.section-sub { color: var(--ink-soft); margin-bottom: 2.5rem; }
+
+.venture-card {
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 6px 24px rgba(18, 19, 26, 0.08);
+  transition: transform 0.15s ease;
+}
+.venture-card:hover { transform: translateY(-4px); }
+.venture-card .bi {
+  font-size: 2rem;
+  color: var(--accent);
+}
+
+.stat {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+footer {
+  background: var(--ink);
+  color: #c9ccd9;
+}
+footer a { color: #ffffff; text-decoration: none; }
+footer a:hover { color: var(--accent-2); }
+.social-icon { font-size: 1.5rem; margin: 0 0.5rem; }
+
+/* Resume */
+.resume-sheet {
+  background: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 6px 24px rgba(18, 19, 26, 0.08);
+  padding: 3rem;
+}
+.resume-sheet h2 {
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  border-bottom: 2px solid #eceef4;
+  padding-bottom: 0.4rem;
+  margin: 2rem 0 1rem;
+  font-family: "Inter", Arial, sans-serif;
+  font-weight: 700;
+}
+.resume-item { margin-bottom: 1.25rem; }
+.resume-item .role { font-weight: 700; }
+.resume-item .meta { color: var(--ink-soft); font-size: 0.95rem; }
+.skill-badge {
+  background: #f0f1f6;
+  color: var(--ink);
+  font-weight: 500;
+  margin: 0 0.35rem 0.5rem 0;
+  padding: 0.5rem 0.8rem;
+}
+
+@media print {
+  .navbar, footer, .no-print { display: none !important; }
+  .resume-sheet { box-shadow: none; padding: 0; }
+}
