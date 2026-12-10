@@ -99,6 +99,7 @@ a:hover {
   width: 86%;
   max-width: 1050px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  scroll-margin-top: 90px;   /* keeps titles visible under the sticky bar */
 }
 
 /* 8. Table of contents box (on page anchors) */
@@ -152,6 +153,11 @@ ol ul li {
 }
 .tableau-wrap {
   height: 820px;
+  overflow-x: auto;      /* scroll sideways on narrow screens */
+  overflow-y: hidden;
+}
+.tableau-wrap iframe {
+  min-width: 1100px;
 }
 
 .note {
