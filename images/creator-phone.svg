@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="Illustration of a phone showing a Reel with likes and comments floating around it">
+  <defs>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7a45"/>
+      <stop offset="0.5" stop-color="#e1306c"/>
+      <stop offset="1" stop-color="#7b2ff7"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" rx="24" fill="#1b1d27"/>
+  <circle cx="90" cy="80" r="46" fill="#262938"/>
+  <circle cx="400" cy="290" r="60" fill="#262938"/>
+  <!-- phone -->
+  <rect x="170" y="30" width="140" height="290" rx="22" fill="#0b0c11" stroke="#3a3e52" stroke-width="4"/>
+  <rect x="182" y="52" width="116" height="250" rx="10" fill="url(#screen)"/>
+  <rect x="220" y="40" width="40" height="6" rx="3" fill="#3a3e52"/>
+  <!-- play button -->
+  <circle cx="240" cy="170" r="30" fill="rgba(255,255,255,0.25)"/>
+  <polygon points="231,155 231,185 256,170" fill="#ffffff"/>
+  <!-- caption bars -->
+  <rect x="192" y="262" width="80" height="8" rx="4" fill="rgba(255,255,255,0.85)"/>
+  <rect x="192" y="278" width="55" height="8" rx="4" fill="rgba(255,255,255,0.6)"/>
+  <!-- heart bubble -->
+  <g transform="translate(70 150)">
+    <rect width="78" height="44" rx="22" fill="#ffffff"/>
+    <path d="M22 30 C10 21 12 11 20 11 C24 11 26 14 27 16 C28 14 30 11 34 11 C42 11 44 21 32 30 L27 34 Z" fill="#e1306c"/>
+    <text x="44" y="28" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#12131a">12K</text>
+  </g>
+  <!-- comment bubble -->
+  <g transform="translate(330 90)">
+    <rect width="86" height="44" rx="22" fill="#ffffff"/>
+    <rect x="14" y="13" width="22" height="16" rx="4" fill="#7b2ff7"/>
+    <polygon points="18,29 18,35 24,29" fill="#7b2ff7"/>
+    <text x="44" y="28" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#12131a">843</text>
+  </g>
+  <!-- share bubble -->
+  <g transform="translate(330 200)">
+    <rect width="74" height="40" rx="20" fill="#ffffff"/>
+    <polygon points="14,28 38,20 14,12 18,20" fill="#ff7a45"/>
+    <text x="44" y="25" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#12131a">2.1K</text>
+  </g>
+</svg>
