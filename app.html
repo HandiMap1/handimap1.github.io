@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hook Lab | Reel Hook Builder by Jude Stamper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #101118;
+    --panel: #1c1e2b;
+    --panel-2: #262938;
+    --text: #eceef6;
+    --muted: #a3a7bd;
+    --orange: #ff7a45;
+    --pink: #e1306c;
+    --purple: #7b2ff7;
+    --green: #2fd38a;
+    --yellow: #ffc845;
+    --red: #ff5a5a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: auto; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Poppins", Verdana, sans-serif;
+    line-height: 1.5;
+  }
+  a { color: #ff8db4; }
+  h1, h2, h3 { font-family: "Archivo Black", Impact, sans-serif; margin: 0 0 10px; }
+
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 5%; background: #0a0b10; border-bottom: 3px solid var(--pink);
+    flex-wrap: wrap; gap: 10px;
+  }
+  header .brand { font-family: "Archivo Black", Impact, sans-serif; font-size: 1.4em; }
+  header .brand span {
+    background: linear-gradient(90deg, var(--orange), var(--pink), var(--purple));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  header nav a { margin-left: 18px; color: var(--text); text-decoration: none; font-weight: 500; }
+  header nav a:hover { color: var(--orange); }
+
+  .intro { text-align: center; padding: 34px 5% 6px; }
+  .intro p { color: var(--muted); max-width: 680px; margin: 0 auto; }
+
+  main {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 22px;
+    padding: 22px 5% 50px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+
+  .panel { background: var(--panel); border-radius: 18px; padding: 24px; margin-bottom: 22px; }
+  .panel h2 { font-size: 1.2em; display: flex; align-items: center; gap: 10px; }
+  .step {
+    display: inline-flex; width: 30px; height: 30px; border-radius: 50%;
+    align-items: center; justify-content: center; font-size: 0.8em;
+    background: linear-gradient(135deg, var(--orange), var(--pink)); color: #fff;
+  }
+
+  label { display: block; font-size: 0.85em; color: var(--muted); margin: 12px 0 6px; font-weight: 500; }
+  input[type=text], select, textarea {
+    width: 100%; padding: 12px 14px; border-radius: 12px; border: 2px solid transparent;
+    background: var(--panel-2); color: var(--text); font: inherit; outline: none;
+  }
+  input[type=text]:focus, select:focus, textarea:focus { border-color: var(--pink); }
+  textarea { resize: vertical; min-height: 70px; }
+  #hookText { font-size: 1.25em; font-weight: 600; min-height: 90px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  button {
+    font: inherit; font-weight: 600; cursor: pointer; border: none; border-radius: 40px;
+    padding: 11px 20px; color: #fff; background: var(--panel-2); transition: filter .15s, transform .1s;
+  }
+  button:hover { filter: brightness(1.15); }
+  button:active { transform: scale(0.97); }
+  .btn-main { background: linear-gradient(90deg, var(--orange), var(--pink)); }
+  .btn-purple { background: var(--purple); }
+  .btn-small { padding: 6px 12px; font-size: 0.8em; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+
+  /* Score meter */
+  .score-wrap { display: flex; align-items: center; gap: 18px; }
+  .score-ring {
+    width: 120px; height: 120px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: conic-gradient(var(--ring-color, var(--red)) calc(var(--score, 0) * 1%), var(--panel-2) 0);
+  }
+  .score-ring .inner {
+    width: 92px; height: 92px; border-radius: 50%; background: var(--panel);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .score-num { font-family: "Archivo Black", Impact, sans-serif; font-size: 2em; line-height: 1; }
+  .score-label { font-size: 0.7em; color: var(--muted); }
+  #verdict { font-family: "Archivo Black", Impact, sans-serif; font-size: 1.3em; }
+  .checks { list-style: none; padding: 0; margin: 14px 0 0; }
+  .checks li { padding: 6px 0; font-size: 0.92em; display: flex; gap: 10px; border-bottom: 1px solid #2c2f40; }
+  .checks li:last-child { border-bottom: none; }
+  .checks .ok { color: var(--green); }
+  .checks .no { color: var(--muted); }
+  .checks .pts { margin-left: auto; color: var(--muted); font-size: 0.85em; }
+
+  /* Builder */
+  .part-head { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+  .part-head label { margin: 0; }
+  .runtime { margin-top: 16px; padding: 14px; border-radius: 12px; background: var(--panel-2); font-size: 0.92em; }
+  .runtime b { font-size: 1.15em; }
+  .bar { height: 8px; border-radius: 8px; background: #11121a; margin-top: 8px; overflow: hidden; }
+  .bar div { height: 100%; width: 0; background: var(--green); transition: width .25s; }
+
+  /* Saved */
+  #savedList { list-style: none; padding: 0; margin: 0; }
+  #savedList li {
+    background: var(--panel-2); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+    display: flex; gap: 12px; align-items: center;
+  }
+  #savedList .badge {
+    min-width: 46px; text-align: center; border-radius: 20px; padding: 3px 8px;
+    font-weight: 700; font-size: 0.85em; color: #101118;
+  }
+  #savedList .txt { flex: 1; font-size: 0.92em; }
+  .empty { color: var(--muted); font-size: 0.9em; }
+
+  .streak { display: flex; gap: 14px; text-align: center; }
+  .streak div { flex: 1; background: var(--panel-2); border-radius: 12px; padding: 12px; }
+  .streak b { display: block; font-family: "Archivo Black", Impact, sans-serif; font-size: 1.5em; }
+  .streak span { font-size: 0.78em; color: var(--muted); }
+
+  /* Teleprompter modal */
+  .modal {
+    position: fixed; inset: 0; background: #05050a; display: none;
+    flex-direction: column; z-index: 50;
+  }
+  .modal.open { display: flex; }
+  .modal-top {
+    display: flex; justify-content: space-between; align-items: center; padding: 14px 5%;
+    gap: 14px; flex-wrap: wrap; background: #0a0b10;
+  }
+  .modal-top input[type=range] { width: 160px; accent-color: var(--pink); }
+  #promptTimer { font-family: "Archivo Black", Impact, sans-serif; font-size: 1.4em; min-width: 70px; }
+  #prompter {
+    flex: 1; overflow: hidden; position: relative; padding: 0 8%;
+  }
+  #prompterText {
+    position: absolute; left: 8%; right: 8%; top: 45%;
+    font-size: clamp(1.6em, 4vw, 3em); font-weight: 600; line-height: 1.45; text-align: center;
+  }
+  #prompterText .tag { display: block; color: var(--orange); font-size: 0.45em; letter-spacing: 3px; margin-top: 30px; }
+  .guide-line { position: absolute; left: 0; right: 0; top: 45%; border-top: 2px dashed rgba(225,48,108,.5); }
+  #countdown {
+    position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+    font-family: "Archivo Black", Impact, sans-serif; font-size: 9em; color: var(--pink);
+    background: rgba(5,5,10,.6);
+  }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--green); color: #0b0c11; padding: 10px 22px; border-radius: 30px;
+    font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 60;
+  }
+  .toast.show { opacity: 1; }
+
+  footer { text-align: center; padding: 24px; color: var(--muted); font-size: 0.85em; background: #0a0b10; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Hook <span>Lab</span></div>
+  <nav>
+    <a href="scratch.html">← Behind the Reel</a>
+    <a href="index.html">Home</a>
+  </nav>
+</header>
+
+<div class="intro">
+  <h1>Write hooks that stop the scroll.</h1>
+  <p>Generate a hook from proven viral formulas, get it scored live, build the full Reel with the Hook, Buildup, Value, CTA framework, then rehearse it on a teleprompter.</p>
+</div>
+
+<main>
+  <section>
+    <!-- Step 1 -->
+    <div class="panel">
+      <h2><span class="step">1</span> Set up your video</h2>
+      <div class="grid-2">
+        <div>
+          <label for="niche">Niche</label>
+          <select id="niche">
+            <option value="lifestyle">Lifestyle</option>
+            <option value="comedy">Comedy</option>
+            <option value="business">Business</option>
+            <option value="fitness">Fitness</option>
+            <option value="filmmaking">Filmmaking</option>
+            <option value="food">Food</option>
+          </select>
+        </div>
+        <div>
+          <label for="audience">Who is it for?</label>
+          <input type="text" id="audience" value="college students">
+        </div>
+      </div>
+      <label for="topic">What is the video about?</label>
+      <input type="text" id="topic" value="learning golf from a wheelchair">
+      <div class="btn-row">
+        <button class="btn-main" id="genBtn">⚡ Generate hook</button>
+        <button id="gen5Btn">Generate 5 and pick the best</button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="panel">
+      <h2><span class="step">2</span> Tune your hook</h2>
+      <label for="hookText">Your hook (edit it and watch the score change)</label>
+      <textarea id="hookText" placeholder="Click Generate, or type your own hook here"></textarea>
+      <p id="formulaName" class="empty" style="margin:8px 0 0;"></p>
+      <div class="btn-row">
+        <button class="btn-purple" id="saveBtn">★ Save hook</button>
+        <button id="copyHookBtn">Copy hook</button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="panel">
+      <h2><span class="step">3</span> Build the full Reel</h2>
+      <div class="part-head"><label for="buildup">Buildup: raise the stakes</label><button class="btn-small" data-suggest="buildup">Suggest</button></div>
+      <textarea id="buildup" placeholder="Why should they keep watching?"></textarea>
+      <div class="part-head"><label for="value">Value: the payoff</label><button class="btn-small" data-suggest="value">Suggest</button></div>
+      <textarea id="value" placeholder="The laugh, lesson or reveal"></textarea>
+      <div class="part-head"><label for="cta">Call to action</label><button class="btn-small" data-suggest="cta">Suggest</button></div>
+      <textarea id="cta" placeholder="Ask for one thing"></textarea>
+
+      <div class="runtime">
+        Estimated runtime: <b id="runtime">0s</b> · <span id="wordCount">0 words</span>
+        <div class="bar"><div id="runtimeBar"></div></div>
+        <div id="runtimeTip" class="empty" style="margin-top:6px;">Sweet spot for Reels: 15 to 35 seconds.</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-main" id="promptBtn">🎬 Rehearse on teleprompter</button>
+        <button id="copyScriptBtn">Copy full script</button>
+      </div>
+    </div>
+  </section>
+
+  <aside>
+    <!-- Score -->
+    <div class="panel">
+      <h2>Scroll Stop Score</h2>
+      <div class="score-wrap">
+        <div class="score-ring" id="ring">
+          <div class="inner"><div class="score-num" id="scoreNum">0</div><div class="score-label">out of 100</div></div>
+        </div>
+        <div>
+          <div id="verdict">Waiting for a hook</div>
+          <div class="empty" id="verdictSub">Generate or type one to get scored.</div>
+        </div>
+      </div>
+      <ul class="checks" id="checks"></ul>
+    </div>
+
+    <!-- Stats -->
+    <div class="panel">
+      <h2>Your session</h2>
+      <div class="streak">
+        <div><b id="statGen">0</b><span>hooks generated</span></div>
+        <div><b id="statBest">0</b><span>best score</span></div>
+        <div><b id="statSaved">0</b><span>saved</span></div>
+      </div>
+    </div>
+
+    <!-- Saved -->
+    <div class="panel">
+      <h2>Saved hooks</h2>
+      <ul id="savedList"></ul>
+      <p class="empty" id="savedEmpty">No saved hooks yet. Find a good one and hit Save.</p>
+    </div>
+  </aside>
+</main>
+
+<!-- Teleprompter (pops up as a modal) -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Teleprompter">
+  <div class="modal-top">
+    <div id="promptTimer">0:00</div>
+    <div>
+      <label for="speed" style="display:inline;margin-right:8px;">Speed</label>
+      <input type="range" id="speed" min="1" max="10" value="4">
+    </div>
+    <div class="btn-row" style="margin:0;">
+      <button class="btn-main" id="playBtn">▶ Start</button>
+      <button id="restartBtn">↺ Restart</button>
+      <button id="closeBtn">✕ Close</button>
+    </div>
+  </div>
+  <div id="prompter">
+    <div class="guide-line"></div>
+    <div id="prompterText"></div>
+    <div id="countdown"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  Hook Lab was built by Jude Stamper in collaboration with AI for IS 201 · <a href="scratch.html">Back to Behind the Reel</a> · <a href="index.html">Main site</a>
+</footer>
+
+<script>
+/* ---------- Hook formulas ---------- */
+// {t} = topic, {a} = audience, {n} = random number
+const FORMULAS = [
+  { name: "The Experiment", text: "I tried {t} for {n} days. Here's what happened..." , niches: "all" },
+  { name: "The Contrarian", text: "Stop doing this if you want to get better at {t}.", niches: "all" },
+  { name: "Nobody Tells You", text: "Nobody tells you this about {t}.", niches: "all" },
+  { name: "The Mistake", text: "The #1 mistake {a} make with {t}.", niches: "all" },
+  { name: "The Secret", text: "The secret to {t} that {a} never hear about.", niches: "all" },
+  { name: "The Question", text: "Why does nobody talk about {t}?", niches: "all" },
+  { name: "POV", text: "POV: you finally try {t} and it actually works.", niches: ["lifestyle","comedy","fitness","food"] },
+  { name: "The List", text: "{n} things I wish I knew before {t}.", niches: "all" },
+  { name: "The Bet", text: "My friends bet me I couldn't handle {t}. Watch this.", niches: ["comedy","lifestyle","fitness"] },
+  { name: "The Callout", text: "If you're one of the {a} who thinks {t} is impossible, watch this.", niches: "all" },
+  { name: "The Price Tag", text: "I spent ${n}00 on {t} so you don't have to.", niches: ["business","filmmaking","food","lifestyle"] },
+  { name: "The Before and After", text: "Day 1 of {t} vs day {n}. You won't believe the difference.", niches: ["fitness","lifestyle","filmmaking"] },
+  { name: "The Hot Take", text: "Unpopular opinion: {t} is easier than you think.", niches: "all" },
+  { name: "The Shortcut", text: "How to get good at {t} in {n} minutes a day.", niches: ["business","fitness","filmmaking","food"] },
+  { name: "The Story", text: "This is the moment {t} changed everything for me...", niches: ["lifestyle","business","comedy"] },
+  { name: "The Warning", text: "Never try {t} without knowing this first.", niches: "all" },
+  { name: "The Pro Move", text: "Pros do this with {t}. Beginners don't.", niches: ["filmmaking","fitness","business"] },
+  { name: "The Reaction", text: "Watch their faces when they see me try {t}.", niches: ["comedy","lifestyle"] }
+];
+
+const SUGGESTIONS = {
+  buildup: [
+    "Everyone told me it wouldn't work. Day one went exactly how you'd expect.",
+    "I had one shot to get this right, and I almost quit halfway through.",
+    "Here's the part nobody shows you: the first {n} attempts were a disaster.",
+    "I didn't think this would be a big deal until it actually happened.",
+    "So I set a rule: no quitting until I figured out {t}."
+  ],
+  value: [
+    "Turns out the trick is simple: start small and repeat it every day.",
+    "The lesson: you don't need to be good to start, you need to start to be good.",
+    "Here's the exact setup I used, so you can copy it.",
+    "And that's how {t} went from impossible to my favorite part of the week.",
+    "The real win wasn't the result. It was proving everyone wrong."
+  ],
+  cta: [
+    "Follow for part 2.",
+    "Comment the next thing I should try.",
+    "Send this to the friend who needs to see it.",
+    "Save this so you remember it later.",
+    "Follow if you want to see day {n}."
+  ]
+};
+
+const WEAK_STARTS = ["so", "hey", "hi", "hello", "um", "today", "in this video", "welcome", "okay", "ok"];
+const POWER_WORDS = ["secret","nobody","mistake","stop","never","why","how","actually","truth","tried","watch","wish","won't","unpopular","bet","finally","pros","#1"];
+
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+const rand = arr => arr[Math.floor(Math.random() * arr.length)];
+const randNum = () => rand([3, 5, 7, 10, 14, 30]);
+const words = s => s.trim().split(/\s+/).filter(Boolean);
+
+function fill(template) {
+  const topic = $("topic").value.trim() || "this";
+  const audience = $("audience").value.trim() || "people";
+  return template.replaceAll("{t}", topic).replaceAll("{a}", audience).replaceAll("{n}", randNum());
+}
+
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove("show"), 1600);
+}
+
+/* ---------- Storage (safe if browser blocks it) ---------- */
+function loadSaved() {
+  try { return JSON.parse(localStorage.getItem("hooklab-saved")) || []; }
+  catch (e) { return []; }
+}
+function storeSaved(list) {
+  try { localStorage.setItem("hooklab-saved", JSON.stringify(list)); } catch (e) {}
+}
+
+let saved = loadSaved();
+let stats = { gen: 0, best: 0 };
+
+/* ---------- Scoring ---------- */
+function scoreHook(text) {
+  const t = text.trim();
+  const lower = t.toLowerCase();
+  const w = words(t);
+  const topicWords = words($("topic").value.toLowerCase()).filter(x => x.length > 3);
+
+  const checks = [
+    { label: "Short and punchy (12 words or fewer)", pts: 20,
+      pass: w.length > 0 && w.length <= 12, partial: w.length > 12 && w.length <= 18 ? 10 : 0 },
+    { label: "Speaks directly to the viewer (you / your)", pts: 15,
+      pass: /\byou(r|'re|’re)?\b/i.test(t) },
+    { label: "Uses a specific number", pts: 15,
+      pass: /\d/.test(t) },
+    { label: "Includes a power or curiosity word", pts: 15,
+      pass: POWER_WORDS.some(p => lower.includes(p)) },
+    { label: "Opens a loop (question, cliffhanger or promise)", pts: 15,
+      pass: /\?|\.\.\.|…|watch this|here's|here’s|happened/i.test(t) },
+    { label: "Strong first word (no 'so', 'hey', 'today')", pts: 10,
+      pass: w.length > 0 && !WEAK_STARTS.some(s => lower.startsWith(s + " ") || lower === s) },
+    { label: "Mentions your actual topic", pts: 10,
+      pass: topicWords.length > 0 && topicWords.some(x => lower.includes(x)) }
+  ];
+
+  let score = 0;
+  checks.forEach(c => { score += c.pass ? c.pts : (c.partial || 0); });
+  return { score: t ? score : 0, checks };
+}
+
+function verdictFor(score) {
+  if (score >= 90) return ["🔥 Viral ready", "This hook would stop almost anyone.", "var(--green)"];
+  if (score >= 70) return ["👍 Thumb stopper", "Strong. One more tweak could make it great.", "var(--green)"];
+  if (score >= 45) return ["🤔 Maybe", "People might pause. Check the tips below.", "var(--yellow)"];
+  return ["😴 Scroll past", "Most people would keep scrolling. Try the tips below.", "var(--red)"];
+}
+
+function renderScore() {
+  const text = $("hookText").value;
+  const { score, checks } = scoreHook(text);
+  const ring = $("ring");
+  ring.style.setProperty("--score", score);
+  $("scoreNum").textContent = score;
+
+  if (!text.trim()) {
+    $("verdict").textContent = "Waiting for a hook";
+    $("verdictSub").textContent = "Generate or type one to get scored.";
+    ring.style.setProperty("--ring-color", "var(--red)");
+  } else {
+    const [v, sub, color] = verdictFor(score);
+    $("verdict").textContent = v;
+    $("verdictSub").textContent = sub;
+    ring.style.setProperty("--ring-color", color);
+  }
+
+  $("checks").innerHTML = checks.map(c => {
+    const got = c.pass ? c.pts : (c.partial || 0);
+    return `<li><span class="${c.pass ? "ok" : "no"}">${c.pass ? "✔" : "○"}</span>${c.label}<span class="pts">${got}/${c.pts}</span></li>`;
+  }).join("");
+
+  if (score > stats.best) { stats.best = score; renderStats(); }
+  renderRuntime();
+  return score;
+}
+
+/* ---------- Generating ---------- */
+function formulasForNiche() {
+  const niche = $("niche").value;
+  return FORMULAS.filter(f => f.niches === "all" || f.niches.includes(niche));
+}
+
+function setHook(text, formula) {
+  $("hookText").value = text;
+  $("formulaName").textContent = formula ? "Formula used: " + formula : "";
+  stats.gen++;
+  renderStats();
+  renderScore();
+}
+
+$("genBtn").onclick = () => {
+  const f = rand(formulasForNiche());
+  setHook(fill(f.text), f.name);
+};
+
+$("gen5Btn").onclick = () => {
+  const pool = formulasForNiche().slice().sort(() => Math.random() - 0.5).slice(0, 5);
+  let best = null;
+  pool.forEach(f => {
+    const text = fill(f.text);
+    const s = scoreHook(text).score;
+    if (!best || s > best.s) best = { text, name: f.name, s };
+  });
+  stats.gen += 4; // setHook adds the 5th
+  setHook(best.text, best.name + " (best of 5)");
+  toast("Picked the highest scoring of 5 hooks");
+};
+
+$("hookText").addEventListener("input", renderScore);
+$("topic").addEventListener("input", renderScore);
+
+/* ---------- Builder ---------- */
+document.querySelectorAll("[data-suggest]").forEach(btn => {
+  btn.onclick = () => {
+    const part = btn.dataset.suggest;
+    $(part).value = fill(rand(SUGGESTIONS[part]));
+    renderRuntime();
+  };
+});
+["buildup", "value", "cta"].forEach(id => $(id).addEventListener("input", renderRuntime));
+
+function fullScript() {
+  return [
+    ["HOOK", $("hookText").value],
+    ["BUILDUP", $("buildup").value],
+    ["VALUE", $("value").value],
+    ["CTA", $("cta").value]
+  ].filter(p => p[1].trim());
+}
+
+function renderRuntime() {
+  const total = fullScript().reduce((n, p) => n + words(p[1]).length, 0);
+  const seconds = Math.round(total / 2.6); // average speaking pace
+  $("runtime").textContent = seconds + "s";
+  $("wordCount").textContent = total + " words";
+  const bar = $("runtimeBar");
+  bar.style.width = Math.min(100, (seconds / 60) * 100) + "%";
+  let tip, color;
+  if (seconds === 0) { tip = "Sweet spot for Reels: 15 to 35 seconds."; color = "var(--green)"; }
+  else if (seconds < 8) { tip = "Very short. Add a buildup or value line."; color = "var(--yellow)"; }
+  else if (seconds <= 35) { tip = "Right in the sweet spot. Nice."; color = "var(--green)"; }
+  else if (seconds <= 60) { tip = "Getting long. Cut anything that doesn't add value."; color = "var(--yellow)"; }
+  else { tip = "Too long for a Reel. Trim it down."; color = "var(--red)"; }
+  bar.style.background = color;
+  $("runtimeTip").textContent = tip;
+}
+
+/* ---------- Copy ---------- */
+function copyText(text, msg) {
+  if (!text.trim()) { toast("Nothing to copy yet"); return; }
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => toast(msg), () => fallbackCopy(text, msg));
+  } else { fallbackCopy(text, msg); }
+}
+function fallbackCopy(text, msg) {
+  const ta = document.createElement("textarea");
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); toast(msg); } catch (e) { toast("Copy failed"); }
+  ta.remove();
+}
+$("copyHookBtn").onclick = () => copyText($("hookText").value, "Hook copied");
+$("copyScriptBtn").onclick = () =>
+  copyText(fullScript().map(p => p[0] + ": " + p[1]).join("\n\n"), "Script copied");
+
+/* ---------- Saving ---------- */
+function badgeColor(s) { return s >= 70 ? "var(--green)" : s >= 45 ? "var(--yellow)" : "var(--red)"; }
+
+function renderSaved() {
+  const list = $("savedList");
+  list.innerHTML = "";
+  saved.forEach((item, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="badge" style="background:${badgeColor(item.score)}">${item.score}</span>
+      <span class="txt"></span>
+      <button class="btn-small" title="Use this hook">Use</button>
+      <button class="btn-small" title="Delete">✕</button>`;
+    li.querySelector(".txt").textContent = item.text;
+    const [useBtn, delBtn] = li.querySelectorAll("button");
+    useBtn.onclick = () => { $("hookText").value = item.text; $("formulaName").textContent = "Loaded from saved hooks"; renderScore(); };
+    delBtn.onclick = () => { saved.splice(i, 1); storeSaved(saved); renderSaved(); };
+    list.appendChild(li);
+  });
+  $("savedEmpty").style.display = saved.length ? "none" : "block";
+  renderStats();
+}
+
+$("saveBtn").onclick = () => {
+  const text = $("hookText").value.trim();
+  if (!text) { toast("Write a hook first"); return; }
+  if (saved.some(s => s.text === text)) { toast("Already saved"); return; }
+  saved.unshift({ text, score: scoreHook(text).score });
+  saved.sort((a, b) => b.score - a.score);
+  storeSaved(saved);
+  renderSaved();
+  toast("Hook saved ★");
+};
+
+function renderStats() {
+  $("statGen").textContent = stats.gen;
+  $("statBest").textContent = stats.best;
+  $("statSaved").textContent = saved.length;
+}
+
+/* ---------- Teleprompter ---------- */
+let playing = false, pos = 0, lastTime = 0, elapsed = 0, rafId = null, countingDown = false;
+
+function openPrompter() {
+  const parts = fullScript();
+  if (!parts.length) { toast("Build your script first"); return; }
+  $("prompterText").innerHTML = parts.map(p =>
+    `<span class="tag">${p[0]}</span>${p[1].replace(/[<>&]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]))}`
+  ).join("");
+  $("modal").classList.add("open");
+  resetPrompter();
+}
+
+function resetPrompter() {
+  playing = false; pos = 0; elapsed = 0;
+  cancelAnimationFrame(rafId);
+  $("prompterText").style.transform = "translateY(0)";
+  $("promptTimer").textContent = "0:00";
+  $("playBtn").textContent = "▶ Start";
+}
+
+function tick(now) {
+  if (!playing) return;
+  const dt = (now - lastTime) / 1000;
+  lastTime = now;
+  elapsed += dt;
+  pos += dt * $("speed").value * 9;
+  $("prompterText").style.transform = `translateY(${-pos}px)`;
+  const m = Math.floor(elapsed / 60), s = Math.floor(elapsed % 60);
+  $("promptTimer").textContent = m + ":" + String(s).padStart(2, "0");
+  if (pos > $("prompterText").offsetHeight + 40) {
+    playing = false; $("playBtn").textContent = "▶ Again";
+    toast("Nice take! " + Math.round(elapsed) + " seconds");
+    return;
+  }
+  rafId = requestAnimationFrame(tick);
+}
+
+function startWithCountdown() {
+  if (countingDown) return;
+  countingDown = true;
+  const cd = $("countdown");
+  let n = 3;
+  cd.style.display = "flex"; cd.textContent = n;
+  const timer = setInterval(() => {
+    n--;
+    if (n === 0) {
+      clearInterval(timer); cd.style.display = "none"; countingDown = false;
+      playing = true; lastTime = performance.now();
+      $("playBtn").textContent = "❚❚ Pause";
+      rafId = requestAnimationFrame(tick);
+    } else { cd.textContent = n; }
+  }, 700);
+}
+
+$("playBtn").onclick = () => {
+  if (playing) { playing = false; $("playBtn").textContent = "▶ Resume"; return; }
+  if ($("playBtn").textContent.includes("Again")) resetPrompter();
+  startWithCountdown();
+};
+$("restartBtn").onclick = resetPrompter;
+$("closeBtn").onclick = () => { resetPrompter(); $("modal").classList.remove("open"); };
+$("promptBtn").onclick = openPrompter;
+document.addEventListener("keydown", e => {
+  if (!$("modal").classList.contains("open")) return;
+  if (e.key === "Escape") $("closeBtn").click();
+  if (e.key === " ") { e.preventDefault(); $("playBtn").click(); }
+});
+
+/* ---------- Start ---------- */
+renderSaved();
+renderScore();
+</script>
+</body>
+</html>
